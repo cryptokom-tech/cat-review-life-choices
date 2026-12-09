@@ -23,12 +23,15 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
-    # Self-check: the file must be exactly the line, 1-199 chars, non-blank.
+    # Self-check: the file must be exactly the line, 1-199 chars, non-blank,
+    # and a single line (no embedded newline: the scorer reads one line).
     with open(path, "r", encoding="utf-8", newline="") as f:
         written = f.read()
     assert written == LINE, "entry.txt does not match the line"
     assert 1 <= len(written) <= 199, "line outside the 1-199 char gate"
     assert written.strip(), "line is whitespace only"
+    assert "\n" not in written and "\r" not in written, "line must be a single line"
+    print(f"wrote {len(written)} chars to {path}", file=sys.stderr)
     return 0
 
 
